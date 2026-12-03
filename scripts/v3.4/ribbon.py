@@ -45,7 +45,8 @@ Score34 = partial(FullFlow, credit_builder=signature)
 
 
 class Ruler:
-    def __init__(self, plan):
+    def __init__(self, plan, fps=FPS):
+        self.fps = fps
         if len(plan) != len(COLORS) or len(set(COLORS)) != 8:
             raise ValueError('Expected eight different pigments')
         self.plan = plan; self.total = sum(c['samples'] for c in plan)
@@ -63,7 +64,7 @@ class Ruler:
 
     def front(self, i, seconds):
         c = self.plan[i]; played = seconds*SR
-        if i == len(self.plan)-1 and round((c['start']+played)*FPS/SR) >= c['frame']+c['frames']-1:
+        if i == len(self.plan)-1 and round((c['start']+played)*self.fps/SR) >= c['frame']+c['frames']-1:
             return float(W)  # the last presented frame must already be complete
         a,b = self.edges[i:i+2]
         return a+(b-a)*min(1., max(0., played/c['samples']))

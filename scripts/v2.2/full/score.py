@@ -28,15 +28,15 @@ def sources():
     return ms,[a|b for a,b in zip(v['tracks'],d)],src
 
 
-def clocks(samples):
+def clocks(samples, fps=FPS):
     pos=0;out=[]
     for n in samples:
-        begin=pos;pos+=n;f0=(FPS*begin+SR-1)//SR;f1=(FPS*pos+SR-1)//SR
+        begin=pos;pos+=n;f0=(fps*begin+SR-1)//SR;f1=(fps*pos+SR-1)//SR
         out.append(dict(start=begin,samples=n,frame=f0,frames=f1-f0))
     return out
 
 
-def audio(work,ms):
+def audio(work,ms,fps=FPS):
     pcm=work/'album.s24';ns=[]
     with pcm.open('wb') as dest:
         for m in ms:
@@ -48,7 +48,7 @@ def audio(work,ms):
             if size%6 or abs(n/SR-m['duration'])>1:raise ValueError('decoded length mismatch')
             ns.append(n)
     run(['ffmpeg','-v','error','-nostdin','-y','-f','s24le','-ar',str(SR),'-ac','2','-i',pcm,'-c:a','aac','-b:a','256k','-movie_timescale',str(SR),'-movflags','+faststart',work/'audio.m4a']);pcm.unlink()
-    return clocks(ns)
+    return clocks(ns,fps)
 
 
 class FullFlow(Flow):

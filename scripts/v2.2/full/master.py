@@ -21,13 +21,13 @@ import pigment
 TICK = Fraction(1, FPS)
 
 
-def video_stream(out, encoder):
-    s = out.add_stream(encoder, rate=FPS)
+def video_stream(out, encoder, fps=FPS):
+    s = out.add_stream(encoder, rate=fps)
     s.width, s.height, s.pix_fmt = W, H, 'yuv420p'
     c = s.codec_context
-    c.time_base, c.framerate = TICK, Fraction(FPS)
+    c.time_base, c.framerate = Fraction(1,fps), Fraction(fps)
     c.colorspace = c.color_trc = c.color_primaries = c.color_range = 1  # BT.709 / TV range
-    c.gop_size, c.max_b_frames = FPS * 2, 2
+    c.gop_size, c.max_b_frames = fps * 2, 2
     if encoder == 'h264_nvenc':
         c.bit_rate = 0
         c.options = {'preset':'p5', 'tune':'hq', 'rc':'vbr', 'cq':'18', 'maxrate':'18M',
@@ -39,23 +39,25 @@ def video_stream(out, encoder):
     return s
 
 
-def open_video(path, preference):
+def open_video(path, preference, fps=FPS):
     codecs = ['h264_nvenc', 'libx264'] if preference == 'auto' else [preference]
     for encoder in codecs:
         out = av.open(str(path), 'w', format='mp4')
         try:
-            return out, video_stream(out, encoder), encoder
+            return out, video_stream(out, encoder, fps), encoder
         except (av.FFmpegError, ValueError) as e:
             out.close()
             if encoder == codecs[-1]: raise
             print(f'{encoder} unavailable: {e}; trying {codecs[-1]}', flush=True)
 
 
-def render(work, encoder, *, layer_factory=None, metadata=None, score_factory=FullFlow, album_layers=None):
+def render(work, encoder, *, layer_factory=None, metadata=None, score_factory=FullFlow, album_layers=None, fps=FPS):
     ms, views, path = sources()
     cover.cv.setNumThreads(2)
     print('Decoding and joining the eight original recordings at 48 kHz…', flush=True)
-    plan = audio(work, ms)
+    if fps <= 0 or SR % fps: raise ValueError("Frame clock must divide audio sample rate")
+    tick = Fraction(1,fps)
+    plan = audio(work, ms, fps)
     if album_layers is not None:
         if layer_factory is not None: raise ValueError('Choose chapter-local or album-clock layers, not both')
         layer_factory = album_layers(plan)  # Bind once to decoded samples, never to rounded track metadata.
@@ -64,7 +66,7 @@ def render(work, encoder, *, layer_factory=None, metadata=None, score_factory=Fu
     src = np.asarray(Image.open(path).convert('RGB')); paper = pigment.gesso(src); objects.configure(src)
     ctx = gl.create_standalone_context(require=330)
     try:
-        out, stream, codec = open_video(work/'video.mp4', encoder)
+        out, stream, codec = open_video(work/'video.mp4', encoder, fps)
         print(f'{ctx.info["GL_RENDERER"]} / {codec}; {total} frames, {sum(c["samples"] for c in plan)} audio samples/channel', flush=True)
         t0 = time.monotonic()
         with out:
@@ -79,10 +81,10 @@ def render(work, encoder, *, layer_factory=None, metadata=None, score_factory=Fu
                         overlay = layer_factory(ctx, i, m, score, duration)
                     for n in range(first, end):
                         # Direct integer sample offset, not an accumulated floating point counter.
-                        t = (n*(SR//FPS) - c['start']) / SR
+                        t = (n*(SR//fps) - c['start']) / SR
                         data = proj.render(t, duration, first=(i == 0), last=(i == len(ms)-1), overlay=overlay)
                         frame = av.VideoFrame.from_numpy_buffer(np.frombuffer(data, np.uint8).reshape(H*3//2,W), format='yuv420p')
-                        frame.pts, frame.time_base = n, TICK
+                        frame.pts, frame.time_base = n, tick
                         frame.color_range = frame.colorspace = 1
                         if n == first: frame.pict_type = av.video.frame.PictureType.I
                         for pkt in stream.encode(frame): out.mux(pkt)
