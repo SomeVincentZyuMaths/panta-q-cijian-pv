@@ -50,9 +50,9 @@ class Score35(FullFlow):
 
 class Rail:
     """Transparent fixed chapter slots; horizontal fill follows audio samples, not reel time."""
-    def __init__(self,ctx,ruler,i,tracks,score,duration):
+    def __init__(self,ctx,ruler,i,tracks,score,duration,*,notes=True):
         self.ctx,self.ruler,self.i=ctx,ruler,i
-        self.notes=Margin(ctx,i,tracks[i],score,duration)
+        self.notes=Margin(ctx,i,tracks[i],score,duration) if notes else None
         imgs=[Image.new('RGBA',(W,BLOCK)) for _ in range(2)]
         font=wenkai(24); rw=W-2*LEFT
         for j,(a,b,col,m) in enumerate(zip(ruler.edges,ruler.edges[1:],COLORS,tracks)):
@@ -69,13 +69,17 @@ void main(){{ivec2 q=ivec2(gl_FragCoord.xy);float edge=q.y<{TOP+HEIGHT}?front:ac
         self.mesh=ctx.vertex_array(self.p,[]);self.tex=[]
         for unit_,name,img in zip((14,15),('wash','ink'),imgs):
             tex=ctx.texture(img.size,4,img.tobytes());tex.use(unit_);self.tex.append(tex);self.p[name].value=unit_
-        self.p['activeEnd'].value=LEFT+rw*ruler.edges[i+1]/W
+        self.chapter(i)
+    def chapter(self,i):
+        self.i=i;self.p['activeEnd'].value=LEFT+(W-2*LEFT)*self.ruler.edges[i+1]/W
     def draw(self,t,strength):
-        self.notes.draw(t,strength);self.p['front'].value=LEFT+(W-2*LEFT)*self.ruler.front(self.i,t)/W
+        if self.notes is not None:self.notes.draw(t,strength)
+        self.p['front'].value=LEFT+(W-2*LEFT)*self.ruler.front(self.i,t)/W
         self.ctx.enable(gl.BLEND);self.ctx.blend_func=(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA)
         self.mesh.render(gl.TRIANGLE_STRIP,vertices=4);self.ctx.disable(gl.BLEND)
     def close(self):
-        self.notes.close();self.mesh.release();self.p.release()
+        if self.notes is not None:self.notes.close()
+        self.mesh.release();self.p.release()
         for tex in self.tex:tex.release()
 
 

@@ -74,16 +74,23 @@ class Projector:
             if p:self.pens[count]=(*p,k);count+=1
         if count:f['pens'].write(self.pens.tobytes());f['penCount'].value=count
 
-    def render(self,t,duration,first=False,last=False,overlay=None):
+    def render_rgb(self,t,duration,first=False,last=False,letter_gain=1.):
         c=self.c;u=min(1.,max(0.,t/duration));journey=ease(u);light=np.clip(.08+.78*journey+.11*sin(.047*t+self.i*.68)+.05*sin(.122*t),0,1)
         strength=(1. if first else ease(t/.48))*(ease((duration-t)/(.94 if last else .48)))
         self.world.use();c.disable(gl.BLEND);self.bg['t'].value=t;self.bg['lengthSec'].value=duration;self.bg['light'].value=float(light)
         if self.i==4:
             x,y,_=self.mot.kite(t);self.bg['tether'].value=(x,y+5)
         self.bv.render(gl.TRIANGLE_STRIP,vertices=4);c.enable(gl.BLEND);c.blend_func=(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);self.mot.draw(t,duration);c.disable(gl.BLEND)
-        self.rgb.use();self.fin['t'].value=t;self.fin['u'].value=.035+.92*journey+.055*sin(.083*t+self.i);self.fin['strength'].value=strength;self.line(t,strength);self.fv.render(gl.TRIANGLE_STRIP,vertices=4)
+        self.rgb.use();self.fin['t'].value=t;self.fin['u'].value=.035+.92*journey+.055*sin(.083*t+self.i);self.fin['strength'].value=strength;self.fin['letterGain'].value=letter_gain;self.line(t,strength*letter_gain);self.fv.render(gl.TRIANGLE_STRIP,vertices=4)
+        return strength
+
+    def render(self,t,duration,first=False,last=False,overlay=None):
+        strength=self.render_rgb(t,duration,first,last)
         # Optional editions draw into the original RGB projection, before its only chroma conversion.
         if overlay is not None:overlay.draw(t,strength)
+        return self.pack_frame()
+
+    def pack_frame(self):
         self.yuv.use();self.pv.render(gl.TRIANGLE_STRIP,vertices=4);return self.yuv.read(components=4,alignment=1)
 
     def close(self):

@@ -1,6 +1,6 @@
 #version 330
 uniform sampler2D world, fields, noiseMap, paper, lettering, wordmap;
-uniform float t, u, clockMs, strength, showInk, wordY, wordH;
+uniform float t, u, clockMs, strength, letterGain, showInk, wordY, wordH;
 uniform int shot, penCount;
 uniform vec3 move;
 uniform vec4 pens[8]; // left, right, opacity, row
@@ -15,7 +15,7 @@ void main(){
     vec3 col=texture(world,(q+shift)/size).rgb;vec2 adv=vec2(3.8*sin(.23*t+ph),-1.6*cos(.27*t+ph))/vec2(241,136);
     float fog=field.b*smoothstep(-.7,1.4,texture(noiseMap,uv-adv).g+.14*texture(noiseMap,uv).r)*(.080+.023*cos(.37*t+ph));
     col=mix(col,vec3(222,230,228)/255.,fog);col=mix(texture(paper,uv).rgb,col,strength);
-    vec4 fix=texture(lettering,uv);col=mix(col,fix.rgb,fix.a*(q.y<160.?1.:strength));
+    vec4 fix=texture(lettering,uv);col=mix(col,fix.rgb,fix.a*(q.y<160.?1.:strength*letterGain));
     vec2 p=q-vec2(118.,wordY);
     if(showInk>.0005 && p.x>=0. && p.x<864. && p.y>=0. && p.y<wordH){
         vec4 w=texelFetch(wordmap,ivec2(p),0);float len=max(1.,w.y-w.x),wick=min(46.,.15*len);
