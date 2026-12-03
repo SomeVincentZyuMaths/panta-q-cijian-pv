@@ -36,7 +36,7 @@ export async function runCover(args=process.argv.slice(2)) {
   return runArt('v3.4','scripts/v2/requirements.txt','cover.py',[]);
 }
 
-async function runArt(id,requirements,script,options) {
+export async function runArt(id,requirements,script,options) {
   const windows=process.platform==='win32';
   const base=path.resolve(process.env.PV_TMP||(windows?'D:/temp/codex/20261203Panta此间':path.join(os.tmpdir(),'cijian-pv')));
   const realRoot=await fs.realpath(root);
