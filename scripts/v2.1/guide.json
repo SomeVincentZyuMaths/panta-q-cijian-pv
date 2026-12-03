@@ -1,0 +1,12 @@
+{
+  "trackId": 1997223350,
+  "scopeMs": [48210, 58210],
+  "audioSha256": "9954f490988b8dd7632c05e5c0fc8ef84d6f5966f5333820eb94bba217d97d90",
+  "lrcSha256": "2a36d52bc75ca0a4e8b6fc82ea53cdceb8a0012537599f38304f9d60c3b55fcf",
+  "source": "Sample-only editorial timing: local MMS_FA pinyin alignment on the original mix and a centre-channel estimate, adjusted against the spectrogram. Not official YRC.",
+  "lines": [
+    {"lrcMs": 48300, "onsetsMs": [48405, 48860, 49280, 49760, 50700], "offMs": 51165},
+    {"lrcMs": 51480, "onsetsMs": [51565, 52135, 52565, 52968, 53475, 53947], "offMs": 54380},
+    {"lrcMs": 55230, "onsetsMs": [55315, 55805, 56280, 56776, 57095, 58055], "offMs": 58630}
+  ]
+}

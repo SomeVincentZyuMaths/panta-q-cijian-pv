@@ -1,0 +1,17 @@
+{
+  "albumId": 154710970,
+  "title": "此间 · 一江八景",
+  "secondsPerTrack": 10,
+  "overlapSeconds": 0.75,
+  "fps": 24,
+  "tracks": [
+    {"id": 2004691643, "start": 11.18, "motif": "纸舟", "en": "Paper boat", "palette": ["#ecd9b6", "#c18b65", "#203f43", "#c4573e"]},
+    {"id": 1997223350, "start": 48.21, "motif": "双蝶", "en": "Two butterflies", "palette": ["#ebd9c5", "#bb8f82", "#34494c", "#b45143"]},
+    {"id": 2002635943, "start": 16.83, "motif": "晷影", "en": "Sundial", "palette": ["#e4dcc5", "#a3a28b", "#304a4b", "#ad6147"]},
+    {"id": 2004692647, "start": 71.77, "motif": "归灯", "en": "Home light", "palette": ["#ebd5b9", "#ad8b77", "#344348", "#be5838"]},
+    {"id": 2004690833, "start": 87.98, "motif": "纸鸢", "en": "Paper kite", "palette": ["#e9ddbb", "#9eaa8d", "#254749", "#b45339"]},
+    {"id": 2004693685, "start": 193.33, "motif": "家书", "en": "Letter home", "palette": ["#ead8bf", "#af9484", "#334950", "#ae5944"]},
+    {"id": 1999621732, "start": 79.76, "motif": "江月", "en": "River moon", "palette": ["#cccfbf", "#86999c", "#283e4b", "#b88656"]},
+    {"id": 2004693959, "start": 165.30, "motif": "归燕", "en": "Returning swallows", "palette": ["#e7dfc3", "#9caba0", "#2d4a4e", "#bb6646"]}
+  ]
+}
