@@ -8,6 +8,8 @@ Panta.Q 郭曲《此间》的非官方视觉习作。**本地 v3.5 投稿组合�
 
 [bili-video]: https://www.bilibili.com/video/BV1bNk6znEPx
 
+**[v3.5 投稿包（GitHub Release）](https://github.com/SomeVincentZyuMaths/panta-q-cijian-pv/releases/tag/v3.5)**：1080p60 的 P1、P2、投稿封面与八曲歌词包。各附件的 SHA-256 见[校验清单](releases/v3.5.md)。
+
 **[v3.4 投稿包与校验值（GitHub Release）](https://github.com/SomeVincentZyuMaths/panta-q-cijian-pv/releases/tag/v3.4)**：投稿包包含 P1 八曲试听、P2 完整手记版，以及两 P 共用的封面。视频和音频不进 Git；下面的封面与精选校样保存在仓库的 [`docs/images/`](docs/images/) 中，克隆后可离线查看。
 
 ![《此间》投稿封面：青绿山水与一叶渡舟](docs/images/cover-v3.4.jpg)
