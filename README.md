@@ -2,9 +2,32 @@
 
 Panta.Q 郭曲《此间》的非官方视觉习作。**P1 仍是 v2.2 原版 80 秒试听；P2 是 v3.4 手记版，八首完整连播 31:58.667。** v3.3 手记版与没有手记的 v2.2 正片均单独保留。
 
-**[v3.4 投稿包与校验值（GitHub Release）](https://github.com/SomeVincentZyuMaths/panta-q-cijian-pv/releases/tag/v3.4)**：下载 `cijian-p1-v2.2-80s.mp4`（八曲试听）、`cijian-p2-v3.4-full.mp4`（完整手记版）和 `cijian-v3.4-cover.jpg`（两 P 共用的封面）。这三个媒体文件只作为 Release 附件，不在源码与 Git 历史里。
+**[v3.4 投稿包与校验值（GitHub Release）](https://github.com/SomeVincentZyuMaths/panta-q-cijian-pv/releases/tag/v3.4)**：投稿包包含 P1 八曲试听、P2 完整手记版，以及两 P 共用的封面。视频和音频不进 Git；下面的封面与精选校样保存在仓库的 [`docs/images/`](docs/images/) 中，克隆后可离线查看。
 
-![《此间》投稿封面：青绿山水与一叶渡舟](https://github.com/SomeVincentZyuMaths/panta-q-cijian-pv/releases/download/v3.4/cijian-v3.4-cover.jpg)
+![《此间》投稿封面：青绿山水与一叶渡舟](docs/images/cover-v3.4.jpg)
+
+## 从八曲分镜到正片
+
+**P1 · 八曲八景。** 80 秒试听里，每首各占 10 秒。把八个镜头并排看，可以对照同一片山水在换曲时怎样变色、换景。
+
+![v2.2 试听八帧分镜，按专辑曲序排列](docs/images/p1-storyboard.jpg)
+
+**P2 · 一帧看正片。** 这是 16:48 的《放风筝》。与上面的试听对照，可以看到正片顶部的全专辑进度，以及左下角统一用霞鹜文楷排的中英文歌手名。
+
+![v3.4 正片 16:48，《放风筝》画面](docs/images/p2-kite-16m48s.jpg)
+
+<details>
+<summary>展开细节校样：逐字歌词怎么亮，八首歌的进度怎么走？</summary>
+
+**逐字歌词｜P1。** 用六帧对照高亮颜色和下划线的过渡。
+
+![v2.2 逐字歌词高亮与下划线的六帧对照](docs/images/p1-lyric-timing.jpg)
+
+**八色进度与署名｜P2。** 从每章中段各取一帧，只并列上沿和署名区域，方便逐曲检查进度填色与中英文字形。
+
+![v3.4 八章顶部进度条与左下角歌手署名对照](docs/images/p2-progress-and-credits.jpg)
+
+</details>
 
 ### 单独复现投稿封面
 
@@ -27,7 +50,7 @@ node scripts/v3.4/full.mjs               # 从原始素材渲染、验收，发�
 node scripts/v3.4/full.mjs --verify-only # 只验收已发布的 v3.4，不覆盖输出
 ```
 
-`scripts/v3.4/pigments.json` 把八色锁到曲目 ID；`ribbon.py` 管进度和署名。环境与字体复用 v3.3 的固定版本，支持 `PV_TMP`、`PV_PYTHON` 和 `--cpu-encoder`。在该 Python 环境下可用 `python -B scripts/v3.4/test_ribbon.py -v` 快测全程单调性、跨曲边界、首尾满度及中英字形。在成片上另查每章的进度像素、署名字形、逐帧解码、逐字高亮、声音和章节；本地有 v3.3 时还会对比音轨哈希与没改的画面。媒体、校样和运行环境均不追踪。
+`scripts/v3.4/pigments.json` 把八色锁到曲目 ID；`ribbon.py` 管进度和署名。环境与字体复用 v3.3 的固定版本，支持 `PV_TMP`、`PV_PYTHON` 和 `--cpu-encoder`。在该 Python 环境下可用 `python -B scripts/v3.4/test_ribbon.py -v` 快测全程单调性、跨曲边界、首尾满度及中英字形。在成片上另查每章的进度像素、署名字形、逐帧解码、逐字高亮、声音和章节；本地有 v3.3 时还会对比音轨哈希与没改的画面。除上方精选静帧外，渲染输出和运行环境均不追踪。
 
 ## v3.3 · 八曲试听，随曲读手记（保留版）
 
@@ -46,7 +69,7 @@ node scripts/v3.3/full.mjs --verify-only # 独立读取已有 v3.3 成片，不�
 
 沿用下文 v2.2 的固定依赖、`PV_PYTHON`、`PV_TMP` 与 `--cpu-encoder`；额外字体和 OFL 许可证按固定提交及 SHA-256 下载到忽略的 `local-assets/v3.3/`，不全局安装，不需要生图 API。`scripts/v3.3/原文.md` 是文案基准；`edition.json` 将每次起笔时刻（曲内秒数）定位到原句结尾；`layout.lock.json` 锁住每页原文字纹、字号、行尾和位置。八首的署名仍来自音源，不用今日口径改写 2022 年文案中的人名或称谓。
 
-验收先逐帧核对原有字幕和声音，再从**实际编码的视频**取样，对照无注字的原始画面，检查新句何时变深、旧句是否留下、未到的文字是否隐形，以及大竖题是否保持原位。若旁边有 v2.2 正片，还须通过 AAC 压缩音频数据逐字节的 SHA-256 比对。只追踪文案、脚本、排版和说明，不追踪成片、音源、字体文件或校样。
+验收先逐帧核对原有字幕和声音，再从**实际编码的视频**取样，对照无注字的原始画面，检查新句何时变深、旧句是否留下、未到的文字是否隐形，以及大竖题是否保持原位。若旁边有 v2.2 正片，还须通过 AAC 压缩音频数据逐字节的 SHA-256 比对。此版的成片、音源、字体文件和整套校样仍留在本地。
 
 校样中还专门校正了两处：第六首《以后》的末两行让开深色远岸；第八首尾声「作品本身，才是成就。」独立成行。故意改文案或断行时，在渲染用 Python 环境运行 `python -B scripts/v3.3/inner.py --print-layout-lock` 审阅新锁，不会自动覆盖；`python -B scripts/v3.3/test_pages.py -v` 可在不编码的情况下检查全文、起笔、断行、长人名及保护区。
 
