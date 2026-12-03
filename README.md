@@ -2,6 +2,12 @@
 
 Panta.Q 郭曲《此间》的非官方视觉习作。**P1 仍是 v2.2 原版 80 秒试听；P2 是 v3.4 手记版，八首完整连播 31:58.667。** v3.3 手记版与没有手记的 v2.2 正片均单独保留。
 
+[![在哔哩哔哩观看《此间》](docs/images/bilibili-watch.svg)][bili-video]
+
+[![哔哩哔哩播放页：《那以后的事情》逐字歌词画面，右侧可选 P1 试听或 P2 全专辑](docs/images/bilibili-player.png)][bili-video]
+
+[bili-video]: https://www.bilibili.com/video/BV1bNk6znEPx
+
 **[v3.4 投稿包与校验值（GitHub Release）](https://github.com/SomeVincentZyuMaths/panta-q-cijian-pv/releases/tag/v3.4)**：投稿包包含 P1 八曲试听、P2 完整手记版，以及两 P 共用的封面。视频和音频不进 Git；下面的封面与精选校样保存在仓库的 [`docs/images/`](docs/images/) 中，克隆后可离线查看。
 
 ![《此间》投稿封面：青绿山水与一叶渡舟](docs/images/cover-v3.4.jpg)
